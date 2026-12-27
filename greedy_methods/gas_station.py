@@ -77,6 +77,9 @@ def can_complete_journey(gas_stations: tuple[GasStation, ...]) -> int:
     >>> can_complete_journey(get_gas_stations([2, 3, 4], [3, 4, 3]))
     -1
     """
+    if not gas_stations:
+        return -1
+
     total_gas = sum(gas_station.gas_quantity for gas_station in gas_stations)
     total_cost = sum(gas_station.cost for gas_station in gas_stations)
     if total_gas < total_cost:
