@@ -88,6 +88,9 @@ class LinkedList:
         if position < 0:
             raise ValueError("Position must be non-negative")
 
+        if position > self.size:
+            raise ValueError("Out of bounds")
+
         if position == 0 or self.head is None:
             new_node = Node(item, self.head)
             self.head = new_node
