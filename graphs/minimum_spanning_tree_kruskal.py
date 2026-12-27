@@ -16,10 +16,11 @@ def kruskal(
 
     parent = list(range(num_nodes))
 
-    def find_parent(i):
-        if i != parent[i]:
-            parent[i] = find_parent(parent[i])
-        return parent[i]
+    def find_parent(i: int) -> int:
+        while i != parent[i]:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
 
     minimum_spanning_tree_cost = 0
     minimum_spanning_tree = []
