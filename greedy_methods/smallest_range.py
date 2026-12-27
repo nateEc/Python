@@ -4,7 +4,6 @@ range that includes at least one number from each list, using a min heap for eff
 """
 
 from heapq import heappop, heappush
-from sys import maxsize
 
 
 def smallest_range(nums: list[list[int]]) -> list[int]:
@@ -40,14 +39,13 @@ def smallest_range(nums: list[list[int]]) -> list[int]:
     """
 
     min_heap: list[tuple[int, int, int]] = []
-    current_max = -maxsize - 1
+    current_max = nums[0][0]
 
     for i, items in enumerate(nums):
         heappush(min_heap, (items[0], i, 0))
         current_max = max(current_max, items[0])
 
-    # Initialize smallest_range with large integer values
-    smallest_range = [-maxsize - 1, maxsize]
+    smallest_range = [min_heap[0][0], current_max]
 
     while min_heap:
         current_min, list_index, element_index = heappop(min_heap)
