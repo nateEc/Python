@@ -79,12 +79,11 @@ class FixedPriorityQueue:
         If the priority is invalid ValueError is raised.
         If the queue is full an OverFlowError is raised.
         """
-        try:
-            if len(self.queues[priority]) >= 100:
-                raise OverflowError("Maximum queue size is 100")
-            self.queues[priority].append(data)
-        except IndexError:
+        if not 0 <= priority < len(self.queues):
             raise ValueError("Valid priorities are 0, 1, and 2")
+        if len(self.queues[priority]) >= 100:
+            raise OverflowError("Maximum queue size is 100")
+        self.queues[priority].append(data)
 
     def dequeue(self) -> int:
         """
