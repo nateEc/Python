@@ -97,6 +97,8 @@ class FenwickTree:
         >>> f.get_array()
         [2, 4, 6, 8, 10]
         """
+        if not 0 <= index < self.size:
+            raise IndexError("index out of range")
         if index == 0:
             self.tree[0] += value
             return
