@@ -10,7 +10,7 @@ class Automaton:
             {"value": "", "next_states": [], "fail_state": 0, "output": []}
         )
 
-        for keyword in keywords:
+        for keyword in dict.fromkeys(keywords):
             self.add_keyword(keyword)
         self.set_fail_transitions()
 
