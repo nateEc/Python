@@ -20,7 +20,7 @@ def balanced_parentheses(parentheses: str) -> bool:
     >>> balanced_parentheses("")
     True
     """
-    stack: Stack[str] = Stack()
+    stack: Stack[str] = Stack(limit=len(parentheses))
     bracket_pairs = {"(": ")", "[": "]", "{": "}"}
     for bracket in parentheses:
         if bracket in bracket_pairs:
