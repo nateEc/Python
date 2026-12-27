@@ -71,6 +71,9 @@ def find_pattern(pattern: str, input_str: str) -> int:
     >>> find_pattern("aa", "a")
     0
     """
+    if not pattern:
+        return len(input_str) + 1
+
     pattern_length = len(pattern)
     # concatenate 'pattern' and 'input_str' and call z_function
     # with concatenated string
