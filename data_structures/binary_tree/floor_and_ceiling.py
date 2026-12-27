@@ -66,7 +66,7 @@ def floor_ceiling(root: Node | None, key: int) -> tuple[int | None, int | None]:
     floor_val = None
     ceiling_val = None
 
-    while root:
+    while root is not None:
         if root.key == key:
             floor_val = root.key
             ceiling_val = root.key
