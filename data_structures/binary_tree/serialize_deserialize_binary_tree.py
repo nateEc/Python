@@ -117,11 +117,12 @@ def deserialize(data: str) -> TreeNode | None:
         raise ValueError("Data cannot be empty.")
 
     # Split the serialized string by a comma to get node values
-    nodes = data.split(",")
+    nodes = iter(data.split(","))
 
     def build_tree() -> TreeNode | None:
-        # Get the next value from the list
-        value = nodes.pop(0)
+        value = next(nodes, None)
+        if value is None:
+            raise ValueError("Missing node in serialized tree.")
 
         if value == "null":
             return None
@@ -131,7 +132,10 @@ def deserialize(data: str) -> TreeNode | None:
         node.right = build_tree()  # Recursively build right subtree
         return node
 
-    return build_tree()
+    root = build_tree()
+    if next(nodes, None) is not None:
+        raise ValueError("Unexpected data after serialized tree.")
+    return root
 
 
 if __name__ == "__main__":
