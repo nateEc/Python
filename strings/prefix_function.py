@@ -55,7 +55,7 @@ def longest_prefix(input_str: str) -> int:
     """
 
     # just returning maximum value of the array gives us answer
-    return max(prefix_function(input_str))
+    return max(prefix_function(input_str), default=0)
 
 
 if __name__ == "__main__":
