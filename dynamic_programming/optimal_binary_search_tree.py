@@ -16,7 +16,6 @@
 # frequencies will be placed near the root of the tree while the nodes
 # with low frequencies will be placed near the leaves of the tree thus
 # reducing search time in the most frequent instances.
-import sys
 from random import randint
 
 
@@ -112,7 +111,6 @@ def find_optimal_binary_search_tree(nodes) -> None:
         for i in range(n - interval_length + 1):
             j = i + interval_length - 1
 
-            dp[i][j] = sys.maxsize  # set the value to "infinity"
             total[i][j] = total[i][j - 1] + freqs[j]
 
             # Apply Knuth's optimization with safe boundary handling
@@ -128,7 +126,7 @@ def find_optimal_binary_search_tree(nodes) -> None:
                 right = dp[r + 1][j] if r < j else 0  # optimal cost for right subtree
                 cost = left + total[i][j] + right
 
-                if dp[i][j] > cost:
+                if r == r_start or dp[i][j] > cost:
                     dp[i][j] = cost
                     root[i][j] = r
 
