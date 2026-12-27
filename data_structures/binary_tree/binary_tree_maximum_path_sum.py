@@ -48,7 +48,7 @@ class GetMaxPathSum:
     """
 
     def __init__(self, root: TreeNode) -> None:
-        self.sum = -9999999999
+        self.sum = root.val
         self.root = root
 
     def traverse(self, root: TreeNode | None) -> int:
@@ -76,6 +76,7 @@ class GetMaxPathSum:
         Driver method to get max_path_sum by calling traverse method.
         :return max_path_sum:
         """
+        self.sum = self.root.val
         self.traverse(self.root)
         return self.sum
 
