@@ -64,10 +64,15 @@ class Matrix:  # Public class to implement a graph
         """
         row_nbr = [-1, -1, -1, 0, 0, 1, 1, 1]  # Coordinate order
         col_nbr = [-1, 0, 1, -1, 1, -1, 0, 1]
-        visited[i][j] = True  # Make those cells visited
-        for k in range(8):
-            if self.is_safe(i + row_nbr[k], j + col_nbr[k], visited):
-                self.diffs(i + row_nbr[k], j + col_nbr[k], visited)
+        visited[i][j] = True
+        stack = [(i, j)]
+        while stack:
+            row, col = stack.pop()
+            for dr, dc in zip(row_nbr, col_nbr):
+                next_row, next_col = row + dr, col + dc
+                if self.is_safe(next_row, next_col, visited):
+                    visited[next_row][next_col] = True
+                    stack.append((next_row, next_col))
 
     def count_islands(self) -> int:
         """
