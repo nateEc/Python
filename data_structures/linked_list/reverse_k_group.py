@@ -83,6 +83,8 @@ class LinkedList:
         >>> str(ll)
         '2 -> 1 -> 4 -> 3 -> 5'
         """
+        if group_size <= 0:
+            raise ValueError("group_size must be positive")
         if self.head is None or self.head.next_node is None:
             return
 
