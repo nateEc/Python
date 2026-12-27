@@ -1,10 +1,7 @@
 from __future__ import annotations
 
-import sys
 from dataclasses import dataclass
-
-INT_MIN = -sys.maxsize + 1
-INT_MAX = sys.maxsize - 1
+from math import inf
 
 
 @dataclass
@@ -46,7 +43,7 @@ def max_sum_bst(root: TreeNode | None) -> int:
     """
     ans: int = 0
 
-    def solver(node: TreeNode | None) -> tuple[bool, int, int, int]:
+    def solver(node: TreeNode | None) -> tuple[bool, float, float, int]:
         """
         Returns the maximum sum by making recursive calls
         >>> t1 = TreeNode(1)
@@ -56,7 +53,7 @@ def max_sum_bst(root: TreeNode | None) -> int:
         nonlocal ans
 
         if not node:
-            return True, INT_MAX, INT_MIN, 0  # Valid BST, min, max, sum
+            return True, inf, -inf, 0  # Valid BST, min, max, sum
 
         is_left_valid, min_left, max_left, sum_left = solver(node.left)
         is_right_valid, min_right, max_right, sum_right = solver(node.right)
