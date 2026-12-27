@@ -68,6 +68,8 @@ def text_justification(word: str, max_width: int) -> list:
     line: list[str] = []
     width = 0
     for inner_word in words:
+        if len(inner_word) > max_width:
+            raise ValueError("word exceeds the maximum line width")
         if width + len(inner_word) + len(line) <= max_width:
             # keep adding words until we can fill out max_width
             # width = sum of length of all words (without overall_spaces_count)
