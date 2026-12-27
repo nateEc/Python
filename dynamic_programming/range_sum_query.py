@@ -68,6 +68,9 @@ def prefix_sum(array: list[int], queries: list[tuple[int, int]]) -> list[int]:
     >>> prefix_sum([4, 2, 1, 6, 3], [(3, 4), (1, 3), (0, 2)])
     [9, 9, 7]
     """
+    if not queries:
+        return []
+
     # The prefix sum array
     dp = [0] * len(array)
     dp[0] = array[0]
