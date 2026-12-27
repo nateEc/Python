@@ -106,8 +106,6 @@ class MaxFenwickTree:
             elif old_value == old_maximum:
                 current_left_border = self.get_prev(index) + 1
                 maximum = self.arr[index]
-                if current_left_border != index:
-                    maximum = max(0, maximum)
                 child = index - 1
                 # These disjoint child buckets cover the rest of this bucket.
                 while child >= current_left_border:
@@ -135,7 +133,7 @@ class MaxFenwickTree:
             Maximum value of range [left, right)
         """
         right -= 1  # Because of right is exclusive
-        result = 0
+        result = self.arr[left] if left <= right else 0
         while left <= right:
             current_left = self.get_prev(right)
             if left <= current_left:
