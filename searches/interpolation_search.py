@@ -112,7 +112,7 @@ def interpolation_search_by_recursion(
     """
     if right is None:
         right = len(sorted_collection) - 1
-    if left > right:
+    if left > right or not sorted_collection[left] <= item <= sorted_collection[right]:
         return None
     # avoid divided by 0 during interpolation
     if sorted_collection[left] == sorted_collection[right]:
@@ -122,16 +122,8 @@ def interpolation_search_by_recursion(
         sorted_collection[right] - sorted_collection[left]
     )
 
-    # out of range check
-    if point < 0 or point >= len(sorted_collection):
-        return None
-
     if sorted_collection[point] == item:
         return point
-    if point < left:
-        return interpolation_search_by_recursion(sorted_collection, item, point, left)
-    if point > right:
-        return interpolation_search_by_recursion(sorted_collection, item, right, left)
     if sorted_collection[point] > item:
         return interpolation_search_by_recursion(
             sorted_collection, item, left, point - 1
