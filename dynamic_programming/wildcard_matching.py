@@ -54,10 +54,10 @@ def is_match(string: str, pattern: str) -> bool:
     # Fill in the rest of the DP table
     for i, s_char in enumerate(string, 1):
         for j, p_char in enumerate(pattern, 1):
-            if p_char in (s_char, "?"):
-                dp[i][j] = dp[i - 1][j - 1]
-            elif pattern[j - 1] == "*":
+            if p_char == "*":
                 dp[i][j] = dp[i - 1][j] or dp[i][j - 1]
+            elif p_char in (s_char, "?"):
+                dp[i][j] = dp[i - 1][j - 1]
     return dp[len(string)][len(pattern)]
 
 
