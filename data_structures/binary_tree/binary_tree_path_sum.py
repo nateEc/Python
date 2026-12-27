@@ -94,6 +94,7 @@ class BinaryTreePathSum:
             return 0
         if target is not None:
             self.target = target
+            self.paths = 0
 
         self.depth_first_search(node, node.value)
         self.path_sum(node.left)
